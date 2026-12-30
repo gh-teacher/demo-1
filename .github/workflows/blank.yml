@@ -1,0 +1,23 @@
+name: CI
+on:
+  workflow_dispatch:
+
+env: &envQA
+  DB_USER: dbadmin
+  DB_PASS: db1234xzy
+  
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      <<: *envQA
+      DB_HOST: sqlqa.domain.in
+      
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Alias demo
+        run: echo $DB_USER your password is $DB_PASS and hostname is $DB_HOST
+  
